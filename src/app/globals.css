@@ -1,0 +1,91 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-background: #ffffff;
+  --color-foreground: #0f172a;
+  --color-primary: #2563eb;
+  --color-primary-hover: #1d4ed8;
+  --color-surface: #ffffff;
+  --color-surface-hover: #f8fafc;
+  --color-border: #e2e8f0;
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+/* ── Base ──────────────────────────────────────────────── */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── Typography Hiearchy ───────────────────────────────── */
+h1 {
+  @apply text-4xl md:text-5xl lg:text-6xl font-extrabold text-slate-900 tracking-tight;
+}
+
+h2 {
+  @apply text-2xl md:text-3xl font-bold text-slate-800 tracking-tight;
+}
+
+h3 {
+  @apply text-xl font-semibold text-slate-800;
+}
+
+p {
+  @apply text-base text-slate-600 leading-relaxed;
+}
+
+/* ── Clean Buttons ─────────────────────────────────────── */
+.btn-primary {
+  @apply inline-flex items-center justify-center gap-2 px-6 py-3 font-semibold text-white bg-blue-600 rounded-xl shadow-sm transition-all duration-200 hover:bg-blue-700 hover:shadow-md active:scale-95;
+}
+
+.btn-secondary {
+  @apply inline-flex items-center justify-center gap-2 px-6 py-3 font-semibold text-slate-700 bg-white border border-slate-200 rounded-xl shadow-sm transition-all duration-200 hover:bg-slate-50 hover:border-slate-300 hover:text-slate-900 active:scale-95;
+}
+
+/* ── Clean Cards ───────────────────────────────────────── */
+.clean-card {
+  @apply bg-white border border-slate-200 rounded-2xl shadow-sm transition-all duration-300 overflow-hidden;
+}
+
+.clean-card-hover:hover {
+  @apply shadow-lg border-slate-300 -translate-y-1;
+}
+
+.clean-panel {
+  @apply bg-white border border-slate-200 rounded-2xl shadow-sm;
+}
+
+/* ── Upload zone ──────────────────────────────────────── */
+.upload-zone {
+  @apply block w-full border-2 border-dashed border-slate-300 rounded-2xl bg-slate-50 transition-all duration-200 cursor-pointer overflow-hidden relative;
+}
+
+.upload-zone:hover,
+.upload-zone.drag-active {
+  @apply border-blue-500 bg-blue-50/50 shadow-md;
+}
+
+/* ── Section spacing ──────────────────────────────────── */
+.section-padding {
+  @apply py-16 md:py-20 lg:py-24;
+}
+
+/* ── Container ────────────────────────────────────────── */
+.container-main {
+  @apply w-full max-w-7xl mx-auto px-4 md:px-8 lg:px-12;
+}
+
+/* ── Subtle gradients for specific accents ──────────────── */
+.text-gradient {
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-blue-600 to-indigo-600;
+}
